@@ -1,0 +1,23 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Dictionary<string, List<string>> grafo = new Dictionary<string, List<string>>()
+        {
+            {"Quito", new List<string>{"Guayaquil", "Cuenca"}},
+            {"Guayaquil", new List<string>{"Quito", "Machala"}},
+            {"Cuenca", new List<string>{"Quito"}},
+            {"Machala", new List<string>{"Guayaquil"}}
+        };
+
+        Console.WriteLine("Grafo de ciudades:");
+        foreach (var ciudad in grafo)
+        {
+            Console.Write(ciudad.Key + " -> ");
+            Console.WriteLine(string.Join(", ", ciudad.Value));
+        }
+    }
+}
