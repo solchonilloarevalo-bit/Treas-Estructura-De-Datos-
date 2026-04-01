@@ -1,0 +1,23 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Dictionary<string, List<string>> red = new Dictionary<string, List<string>>()
+        {
+            {"Ana", new List<string>{"Luis", "Carlos"}},
+            {"Luis", new List<string>{"Ana", "Maria"}},
+            {"Carlos", new List<string>{"Ana"}},
+            {"Maria", new List<string>{"Luis"}}
+        };
+
+        Console.WriteLine("Red social:");
+        foreach (var persona in red)
+        {
+            Console.Write(persona.Key + " -> ");
+            Console.WriteLine(string.Join(", ", persona.Value));
+        }
+    }
+}
